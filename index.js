@@ -5,10 +5,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { GoogleGenAI } from '@google/genai';
-import { marked } from 'marked';
-
-const API_KEY = (typeof process !== 'undefined' && typeof process.env !== 'undefined') ? process.env.API_KEY : undefined;
+const API_KEY = globalThis.WIQNNC_ASSISTANT_KEY;
 const OS_NAME = "Wiqnnc_";
 const OS_VERSION = "0.6 \"Phoenix\""; 
 
@@ -71,8 +68,38 @@ const appLibraryGrid = document.getElementById('app-library-grid');
 const closeAppLibraryButton = document.getElementById('close-app-library-button');
 
 
+const ICON_PATHS = Object.freeze({
+  About: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z',
+  AppLibraryLauncher: 'M3 3h7v7H3Zm11 0h7v7h-7ZM3 14h7v7H3Zm11 0h7v7h-7Z',
+  Portfolio: 'M3 4h18v16H3Zm0 12 5-5 4 4 4-3 5 5M15 8h.01',
+  WinsAssistant: 'M12 3v18M8 6v12M16 6v12M4 9v6M20 9v6',
+  Settings: 'M4 6h16M4 12h16M4 18h16M8 4v4M15 10v4M10 16v4',
+  Terminal: 'm4 6 6 6-6 6m9 0h7',
+  Notepad: 'M5 3h11l3 3v15H5Zm3 7h8m-8 4h8m-8 4h5',
+  StickyNotes: 'M4 4h16v11l-5 5H4Zm11 16v-5h5',
+  Calculator: 'M6 3h12v18H6Zm3 4h6m-6 5h.01m6 0h.01M9 16h.01m6 0h.01',
+  MusicPlayer: 'M9 18V5l11-2v12M9 18a3 3 0 1 1-3-3c1.6 0 3 1.3 3 3Zm11-3a3 3 0 1 1-3-3c1.6 0 3 1.3 3 3Z',
+  SystemMonitor: 'M3 4h18v16H3Zm2 8h4l2-4 2 8 2-4h4',
+  WBrowse: 'M12 22A10 10 0 1 0 12 2a10 10 0 0 0 0 20ZM2 12h20M12 2c5 3 5 17 0 20-5-3-5-17 0-20Z',
+  Achievements: 'M7 3h10v8a5 5 0 0 1-10 0Zm0 2H3v2a5 5 0 0 0 5 5m9-7h4v2a5 5 0 0 1-5 5m-4 4v4m-4 1h8',
+  Contact: 'M3 5h18v14H3Zm0 1 9 7 9-7',
+  Help: 'M5 7a7 7 0 1 1 12 5c-2 1-3 2-3 4m0 4h.01',
+  AboutWiqnnc: 'M3 5h18v13H3Zm5 16h8m-4-3v3',
+  MatrixRain: 'M5 3v3m0 4v8m7-12v12m0 3v.01m7-18v8m0 4v6',
+  Credits: 'm12 3 2.5 5 5.5.9-4 4 .9 5.6-4.9-2.7-5 2.7.9-5.6-4-4 5.6-.9Z',
+  Trash: 'M5 6h14m-11 0V3h8v3m2 0-1 15H7L6 6m4 4v7m4-7v7',
+  Folder: 'M3 7h7l2 2h9v11H3Zm0 0V4h7l2 3h7v2',
+  Drive: 'M3 11l3-6h12l3 6v8H3Zm0 0h18m-4 4h.01',
+  Search: 'M15 15l5 5m-4-9a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z'
+});
+function renderIcon(target, id) {
+    if (!target) return;
+    const path = Object.hasOwn(ICON_PATHS, id) ? ICON_PATHS[id] : ICON_PATHS.AboutWiqnnc;
+    target.innerHTML = `<svg class="os-symbol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
+}
+
 const APP_DEFINITIONS = [
-  { id: 'About', title: 'About Me', icon: '👨‍💻', contentTemplateId: 'about-content', isFinderLike: true, isLaunchable: true, category: 'Portfolio', appSpecificSetup: setupAboutAppListeners },
+  { id: 'About', title: 'About Me', icon: '👨‍💻', contentTemplateId: 'about-content', isFinderLike: true, isLaunchable: true, category: 'Portfolio', defaultWidth: '560px', appSpecificSetup: setupAboutAppListeners },
   { id: 'AppLibraryLauncher', title: 'App Library', icon: '🚀', isPermanentDock: true, isLaunchable: false },
   { id: 'Portfolio', title: 'Portfolio', icon: '🖼️', contentTemplateId: 'portfolio-content', isLaunchable: true, category: 'Portfolio', appSpecificSetup: setupPortfolioAppListeners, isEssentialDock: true, defaultWidth: '700px', defaultHeight: '550px' },
   { id: 'WinsAssistant', title: "Win's Assistant", icon: '🎤', contentTemplateId: 'wins-assistant-content', isLaunchable: true, defaultWidth: '420px', defaultHeight: '550px', category: 'System', appSpecificSetup: setupWinsAssistantApp, isEssentialDock: true },
@@ -116,6 +143,9 @@ function init() {
   }
   
   document.documentElement.style.setProperty('--current-accent', state.accentColors[state.currentAccentIndex]);
+  renderIcon(document.getElementById('login-avatar'), 'About');
+  renderIcon(document.querySelector('.apple-logo'), 'AboutWiqnnc');
+  renderIcon(spotlightIcon, 'Search');
   applyTheme(); // Apply theme early for login screen too
   loadDynamicDesktopItems();
 }
@@ -151,17 +181,6 @@ function showDesktop() {
     appLibraryOverlay.addEventListener('click', (e) => { if(e.target === appLibraryOverlay) closeAppLibrary(); });
 
 
-    if (!API_KEY) {
-        console.warn(`${OS_NAME} Assistant API key is missing. Assistant functionality will be limited.`);
-        const errorAppDef = APP_DEFINITIONS.find(app => app.id === 'WinsAssistant');
-        createWindow({
-            baseAppId: 'ErrorApiKey', 
-            title: 'API Key Error', 
-            htmlContent: `<p style="padding:15px;text-align:center;">AI Assistant API Key is not configured. "${errorAppDef?.title || 'Win\'s Assistant'}" will not function correctly.</p>`, 
-            x: 100, y: 100, width:'350px', height:'180px'});
-    } else {
-        initializeGeminiChat(); // For Win's Assistant
-    }
     openApp('About');
 }
 
@@ -708,7 +727,8 @@ function createDockItem(appDef) {
 
     const iconDiv = document.createElement('div');
     iconDiv.className = 'app-icon';
-    iconDiv.textContent = appDef.icon;
+    renderIcon(iconDiv, appDef.id);
+    iconDiv.dataset.symbol = appDef.id;
     item.appendChild(iconDiv);
 
     const tooltip = document.createElement('span');
@@ -968,9 +988,9 @@ function openApp(appId, options) {
   createWindow({ 
     baseAppId: appId, 
     title: appDef.title, 
-    x: Math.random() * 200 + 50 + (state.windows.size * 25 % 250),
-    y: Math.random() * 100 + 50 + (state.windows.size * 25 % 150),
-    width: appDef.defaultWidth,
+    x: Math.max(16, (desktop.clientWidth - parseInt(appDef.defaultWidth || '420')) / 2 + (state.windows.size % 4) * 18),
+    y: 70 + (state.windows.size % 4) * 28,
+    width: appDef.defaultWidth || '420px',
     height: appDef.defaultHeight,
     appSpecificSetupOverride: appDef.appSpecificSetup,
     appSpecificStateOverride: appSpecificState
@@ -1005,7 +1025,7 @@ function populateAppLibrary() {
         if (!appDef.isLaunchable) return; 
 
         const itemEl = appLibraryItemTemplate.content.firstElementChild.cloneNode(true);
-        (itemEl.querySelector('.app-library-item-icon')).textContent = appDef.icon;
+        renderIcon(itemEl.querySelector('.app-library-item-icon'), appDef.id);
         (itemEl.querySelector('.app-library-item-name')).textContent = appDef.title;
         itemEl.setAttribute('aria-label', `Launch ${appDef.title}`);
         itemEl.dataset.appId = appDef.id;
@@ -1027,15 +1047,18 @@ function populateAppLibrary() {
 
 function openAppLibrary() {
     state.isAppLibraryOpen = true;
+    appLibraryOverlay.setAttribute('aria-hidden', 'false');
     appLibraryOverlay.style.display = 'flex';
     window.setTimeout(() => appLibraryOverlay.classList.add('visible'), 10);
     const firstItem = appLibraryGrid.querySelector('.app-library-item');
     if(firstItem) firstItem.focus();
 }
 function closeAppLibrary() {
+    if (!state.isAppLibraryOpen) return;
     state.isAppLibraryOpen = false;
+    appLibraryOverlay.setAttribute('aria-hidden', 'true');
     appLibraryOverlay.classList.remove('visible');
-    window.setTimeout(() => appLibraryOverlay.style.display = 'none', 300); 
+    window.setTimeout(() => { if (!state.isAppLibraryOpen) appLibraryOverlay.style.display = 'none'; }, 300); 
 }
 function toggleAppLibrary() {
     if (state.isAppLibraryOpen) closeAppLibrary();
@@ -1077,7 +1100,7 @@ function renderDesktopIcons() {
         const iconEl = iconTemplate.content.firstElementChild.cloneNode(true);
         iconEl.dataset.id = itemDef.id;
         iconEl.dataset.isUserCreated = String(itemDef.isUserCreated);
-        iconEl.querySelector('.desktop-icon-image').textContent = itemDef.icon;
+        renderIcon(iconEl.querySelector('.desktop-icon-image'), itemDef.id === 'WiqnncDrive' ? 'Drive' : 'Folder');
         iconEl.querySelector('.desktop-icon-label').textContent = itemDef.label;
         iconEl.setAttribute('aria-label', itemDef.label);
 
@@ -1238,9 +1261,10 @@ function deleteFolder(itemDef) {
 // --- Win's Assistant (formerly Chat App) ---
 async function initializeGeminiChat() { 
   try {
+    const { GoogleGenAI } = await import('@google/genai');
     const ai = new GoogleGenAI({ apiKey: API_KEY });
     state.chatInstance = ai.chats.create({
-      model: 'gemini-2.5-flash-preview-04-17',
+      model: 'gemini-2.5-flash',
       config: { systemInstruction: WIQNNC_PERSONA_SYSTEM_INSTRUCTION },
     });
     console.log("Win's Assistant initialized with Win's persona.");
@@ -1258,7 +1282,6 @@ Your primary function is to BE Win. You must always respond as if you ARE Kirati
 
 Your Persona (Kirati "Win" Rattanaporn):
 - Operating System: You are currently "inside" Wiqnnc_ ${OS_VERSION}, my digital portfolio environment. You can refer to its apps and features as if they are your own creations.
-- Born: January 14, 2009, Bangkok, Thailand.
 - Languages: Thai (native), English (C1 proficiency), currently studying Chinese & Japanese.
 - Motto: "No risk. No story."
 - Personality: Enthusiastic, friendly, curious, driven, passionate, tech-savvy, approachable. Use a conversational tone. Emojis like 😊, 🤖, 📸, 🎬, ✨, 🚀, 💡, 📌, 📁, 💾 are welcome and encouraged.
@@ -1317,11 +1340,6 @@ function setupWinsAssistantApp(windowEl, windowData) {
     setOrbState('listening'); 
 
     const sendMessageHandler = async () => {
-        if (!state.chatInstance) {
-             displayAssistantInteraction('Assistant is not initialized. Please check API Key.', 'error', windowData.id);
-             setOrbState('listening');
-             return;
-        }
         const messageText = assistantInput.value.trim();
         if (!messageText) return;
 
@@ -1348,6 +1366,16 @@ function setupWinsAssistantApp(windowEl, windowData) {
 
         try {
             setOrbState('responding'); 
+            if (API_KEY && !state.chatInstance) await initializeGeminiChat();
+            if (!state.chatInstance) {
+                const demoReply = /portfol|project|work/.test(lowerMessage)
+                    ? 'Open Portfolio from the Dock to explore videos and visual work.'
+                    : /help|start|terminal|cmd/.test(lowerMessage)
+                    ? 'Try Terminal → help, or use Spotlight to find Calculator, Notepad and more.'
+                    : 'This is the public offline demo. Try asking about the portfolio or how to use the desktop.';
+                await displayAssistantInteraction(demoReply, 'info', windowData.id);
+                return;
+            }
             const responseStream = await state.chatInstance.sendMessageStream({message: messageText });
             let fullBotResponse = "";
             
@@ -1359,11 +1387,7 @@ function setupWinsAssistantApp(windowEl, windowData) {
                 const chunkText = chunk.text;
                 if (chunkText) {
                     fullBotResponse += chunkText;
-                    const unsafeHtml = await marked.parse(fullBotResponse);
-                    const tempDiv = document.createElement('div');
-                    tempDiv.innerHTML = unsafeHtml;
-                    Array.from(tempDiv.querySelectorAll('script, iframe, object, embed, style')).forEach(el => el.remove());
-                    botMessageContainer.innerHTML = tempDiv.innerHTML;
+                    botMessageContainer.textContent = fullBotResponse;
                     assistantOutput.scrollTop = assistantOutput.scrollHeight;
                 }
             }
@@ -1408,11 +1432,7 @@ async function displayAssistantInteraction(text, sender, windowId) {
     if (sender === 'error') interactionElement.classList.add('error-message');
     if (sender === 'info') interactionElement.classList.add('info-message');
     
-    const unsafeHtml = await marked.parse(text);
-    const tempDiv = document.createElement('div');
-    tempDiv.innerHTML = unsafeHtml;
-    Array.from(tempDiv.querySelectorAll('script, iframe, object, embed, style')).forEach(el => el.remove());
-    interactionElement.innerHTML = tempDiv.innerHTML;
+    interactionElement.textContent = text;
   }
   
   assistantOutputEl.appendChild(interactionElement);
@@ -1544,26 +1564,20 @@ function setupSettingsAppListeners(settingsWindowEl) {
     const wallpaperOptions = settingsWindowEl.querySelectorAll('.wallpaper-option');
     wallpaperOptions.forEach(button => {
         button.addEventListener('click', () => {
-            const wallpaperType = button.dataset.wallpaper;
-            let wallpaperUrl = `url('https://source.unsplash.com/random/1920x1080/?space,stars,nasa,abstract&t=${Date.now()}')`; 
-            switch (wallpaperType) {
-                case 'nebula': wallpaperUrl = `url('https://source.unsplash.com/random/1920x1080/?nebula,galaxy,cosmos&t=${Date.now()}')`; break;
-                case 'earth': wallpaperUrl = `url('https://source.unsplash.com/random/1920x1080/?earth,planet,world&t=${Date.now()}')`; break;
-                case 'random': wallpaperUrl = `url('https://source.unsplash.com/random/1920x1080/?digitalart,creative&t=${Date.now()}')`; break;
-                case 'cosmic_drift': wallpaperUrl = `var(--wallpaper-cosmic-drift)`; break; 
-            }
-            desktop.style.backgroundImage = wallpaperUrl;
-            if (state.loggedIn) loginScreen.style.backgroundImage = wallpaperUrl; 
-            localStorage.setItem('wiqnnc-wallpaper', wallpaperUrl);
+            setDesktopWallpaper(button.dataset.wallpaper);
         });
     });
 }
-const savedWallpaper = localStorage.getItem('wiqnnc-wallpaper');
-if (savedWallpaper) {
-    desktop.style.backgroundImage = savedWallpaper;
-    loginScreen.style.backgroundImage = savedWallpaper;
+const WALLPAPERS = new Set(['default', 'nebula', 'earth', 'random', 'cosmic_drift']);
+function setDesktopWallpaper(name) {
+    if (!WALLPAPERS.has(name)) return;
+    const wallpaper = name === 'default' ? 'var(--wallpaper)' : `var(--wallpaper-${name})`;
+    desktop.style.backgroundImage = wallpaper;
+    loginScreen.style.backgroundImage = wallpaper;
+    localStorage.setItem('wiqnnc-wallpaper', name);
 }
-
+const savedWallpaper = localStorage.getItem('wiqnnc-wallpaper');
+if (savedWallpaper) setDesktopWallpaper(savedWallpaper);
 
 // --- Desktop Context Menu ---
 function setupDesktopContextMenu() {
@@ -1855,7 +1869,8 @@ function setupSpotlight() {
             spotlightSearchUI.style.display = 'none';
         }
     });
-    spotlightInput.addEventListener('keyup', (e) => {
+    spotlightInput.addEventListener('input', () => filterSpotlightApps(spotlightInput.value));
+    spotlightInput.addEventListener('keydown', (e) => {
         if(e.key === 'Escape') { spotlightSearchUI.style.display = 'none'; return; }
         if(e.key === 'Enter') {
             const selected = spotlightResultsUl.querySelector('.selected');
@@ -1867,10 +1882,9 @@ function setupSpotlight() {
             return;
         }
         if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault();
             navigateSpotlightResults(e.key);
-            return;
         }
-        filterSpotlightApps(spotlightInput.value);
     });
 }
 
@@ -2031,6 +2045,22 @@ function setupVersionClickPopups() {
 
 // --- New Application Logic ---
 
+function noteSlot(windowData) {
+    const occupied = new Set([...state.windows.values()]
+        .filter(other => other.id !== windowData.id && other.baseAppId === windowData.baseAppId)
+        .map(other => other.appSpecificState?.slot));
+    let slot = 0;
+    while (occupied.has(slot)) slot++;
+    return slot;
+}
+function readNote(key, prefix, slot) {
+    const saved = localStorage.getItem(key);
+    if (saved !== null || slot !== 0) return saved ?? '';
+    // Reopen the most recent legacy timestamp-keyed note without deleting it.
+    const existing = Object.keys(localStorage).filter(item => item.startsWith(prefix)).sort().reverse()[0];
+    return existing ? localStorage.getItem(existing) ?? '' : '';
+}
+
 // Notepad
 function setupNotepadApp(windowEl, windowData) {
     const textarea = windowEl.querySelector('#notepad-textarea');
@@ -2038,13 +2068,14 @@ function setupNotepadApp(windowEl, windowData) {
     const saveBtn = windowEl.querySelector('#notepad-save');
     const loadBtn = windowEl.querySelector('#notepad-load');
 
+    const slot = noteSlot(windowData);
     const notepadState = {
-        currentContent: '',
-        savedContentKey: `wiqnnc-notepad-${windowData.id}` 
+        slot, currentContent: '',
+        savedContentKey: `wiqnnc-note-slot-${slot}`
     };
     windowData.appSpecificState = notepadState;
 
-    textarea.value = localStorage.getItem(notepadState.savedContentKey) || ''; 
+    textarea.value = readNote(notepadState.savedContentKey, 'wiqnnc-notepad-', slot);
     notepadState.currentContent = textarea.value;
 
     newBtn.onclick = () => { textarea.value = ''; notepadState.currentContent = ''; };
@@ -2071,10 +2102,11 @@ function setupStickyNotesApp(windowEl, windowData) {
         if (body) body.innerHTML = "<p style='color:red; padding:10px;'>Error: Sticky Note content area failed to load.</p>";
         return;
     }
-    const noteId = `wiqnnc-sticky-${windowData.id}`;
-    windowData.appSpecificState = { noteId: noteId };
+    const slot = noteSlot(windowData);
+    const noteId = `wiqnnc-sticky-slot-${slot}`;
+    windowData.appSpecificState = { slot, noteId };
 
-    textarea.value = localStorage.getItem(noteId) || '';
+    textarea.value = readNote(noteId, 'wiqnnc-sticky-StickyNotes-', slot);
     textarea.addEventListener('input', () => {
         localStorage.setItem(noteId, textarea.value);
     });
@@ -2242,18 +2274,8 @@ function setupTerminalApp(windowEl, windowData) {
                 } else addOutput('Usage: theme [light|dark]', 'error'); break;
             case 'wallpaper':
                 const wp = args[0]?.toLowerCase();
-                let url = `url('https://source.unsplash.com/random/1920x1080/?space,stars,nasa,abstract&t=${Date.now()}')`;
-                if (wp === 'nebula') url = `url('https://source.unsplash.com/random/1920x1080/?nebula,galaxy&t=${Date.now()}')`;
-                else if (wp === 'earth') url = `url('https://source.unsplash.com/random/1920x1080/?earth,planet&t=${Date.now()}')`;
-                else if (wp === 'random') url = `url('https://source.unsplash.com/random/1920x1080/?creative,art&t=${Date.now()}')`;
-                else if (wp === 'cosmic_drift') {
-                    url = `var(--wallpaper-cosmic-drift)`; 
-                    (document.querySelector('.wallpaper-option[data-wallpaper="cosmic_drift"]')).style.removeProperty('display'); 
-                }
-                desktop.style.backgroundImage = url; 
-                loginScreen.style.backgroundImage = url; 
-                localStorage.setItem('wiqnnc-wallpaper', url); 
-                addOutput(`Wallpaper changed to ${wp || 'default'}.`, 'success'); 
+                if (WALLPAPERS.has(wp)) { setDesktopWallpaper(wp); addOutput(`Wallpaper set to ${wp}.`,'success'); }
+                else addOutput('Usage: wallpaper [default|nebula|earth|random|cosmic_drift]', 'error');
                 break;
             case 'open':
                  if (args[0]) {
@@ -2408,7 +2430,6 @@ function setupMusicPlayerApp(windowEl, windowData) {
         }
     };
     windowData.appSpecificState = musicState;
-    audioPlayer.src = musicState.trackInfo.src;
     audioPlayer.volume = musicState.volume;
 
     trackTitleEl.textContent = musicState.trackInfo.title;
@@ -2661,11 +2682,6 @@ const W_BROWSE_HOME_CONTENT_SRC = `
             You might see a blank page or an error message from the site itself.
         </p>
         <p style="font-size: 0.8em; color: #777; margin-top: 20px;">Happy (experimental) browsing! ✨</p>
-        <script> 
-            if (window.parent && window.parent.document.body.classList.contains('dark-theme')) {
-                document.body.classList.add('dark-theme');
-            }
-        <\/script>
     </body>`;
 
 
@@ -2678,16 +2694,23 @@ function navigateToUrlInWBrowse(windowData, urlOrContent, isNavigatingHistory = 
     browserState.messageAreaEl.textContent = '';
 
     if (isHome) {
-        browserState.iframeEl.srcdoc = W_BROWSE_HOME_CONTENT_SRC;
+        browserState.iframeEl.srcdoc = W_BROWSE_HOME_CONTENT_SRC.replace('<body>', state.isDarkMode ? '<body class="dark-theme">' : '<body>');
         browserState.urlInputEl.value = 'W-Browse Home';
     } else {
-        browserState.iframeEl.srcdoc = ''; 
-        let urlToLoad = urlOrContent;
-        if (!urlToLoad.match(/^([a-z]+:)?\/\//i) && !urlToLoad.startsWith('data:') && !urlToLoad.startsWith('about:')) {
-            urlToLoad = 'https://' + urlToLoad;
+        let url;
+        try {
+            url = new URL(/^[a-z][a-z0-9+.-]*:/i.test(urlOrContent) ? urlOrContent : `https://${urlOrContent}`);
+            if (!['http:', 'https:'].includes(url.protocol)) throw new Error('Unsupported protocol');
+        } catch {
+            browserState.messageAreaEl.textContent = 'Enter a valid HTTP or HTTPS address.';
+            browserState.messageAreaEl.style.display = 'block';
+            return;
         }
+        const urlToLoad = url.href;
+        browserState.iframeEl.removeAttribute('srcdoc');
         browserState.iframeEl.src = urlToLoad;
         browserState.urlInputEl.value = urlToLoad;
+        browserState.currentLoadingUrl = urlToLoad;
 
         const blockedDomains = ['google.com', 'youtube.com', 'facebook.com', 'twitter.com', 'github.com', 'instagram.com', 'wikipedia.org', 'linkedin.com'];
         try {
@@ -2709,6 +2732,11 @@ function navigateToUrlInWBrowse(windowData, urlOrContent, isNavigatingHistory = 
         browserState.currentIndex = browserState.history.length - 1;
     }
     
+    const openTab = windowData.element?.querySelector('.w-browse-open');
+    if (openTab) {
+        openTab.hidden = isHome;
+        if (!isHome) openTab.href = browserState.currentLoadingUrl;
+    }
     const backButton = windowData.element?.querySelector('.w-browse-back');
     const forwardButton = windowData.element?.querySelector('.w-browse-forward');
     if(backButton) backButton.disabled = browserState.currentIndex <= 0;
@@ -2854,6 +2882,10 @@ function setupInteractiveExternalLinks(windowEl) {
 
 function setupAboutAppListeners(windowEl) {
     setupInteractiveExternalLinks(windowEl);
+    const portfolio = windowEl.querySelector('[data-about-target=portfolio]');
+    const library = windowEl.querySelector('[data-about-target=apps]');
+    if (portfolio) portfolio.onclick = () => openApp('Portfolio');
+    if (library) library.onclick = openAppLibrary;
 }
 function setupContactAppListeners(windowEl) {
     setupInteractiveExternalLinks(windowEl);

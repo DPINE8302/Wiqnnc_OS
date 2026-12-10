@@ -10,12 +10,12 @@
   <script type="importmap">
     {
       "imports": {
-        "@google/genai": "https://esm.sh/@google/genai@^0.7.0",
-        "marked": "https://esm.sh/marked@^15.0.7"
+        "@google/genai": "https://esm.sh/@google/genai@^0.7.0"
+
       }
     }
   </script>
-<link rel="stylesheet" href="/index.css">
+
 </head>
 <body>
   <div id="login-screen" role="dialog" aria-labelledby="login-title" aria-modal="true">
@@ -155,11 +155,15 @@
   </template>
 
   <template id="about-content">
-    <h2>About Me (Kirati Rattanaporn - Win)</h2>
-    <p>Hello, I'm Win (Kirati Rattanaporn), a passionate technology and creative enthusiast from Bangkok, Thailand. Currently in Grade 10 at SPSM (Innovative Multimedia Technology), I have a strong interest in technology, astronomy, photography, and film. My goal is to transfer to SPSM School to study multimedia and later pursue a degree at Chulalongkorn University's Faculty of Communication Arts. I believe in the motto: <strong>"No risk. No story."</strong></p>
-    <p>I'm fluent in Thai, proficient in English (C1), and currently learning Chinese & Japanese. Over the years, I have earned multiple awards in robotics, English contests, and athletics, showcasing my dedication in both academics and sports. </p>
-    <p>You can learn more about me on my <a href="https://en.wikipedia.org/wiki/Draft:Kirati_Rattanaporn" target="_blank" rel="noopener noreferrer" class="interactive-external-link">Wikipedia page</a>.</p>
-    <p>Explore my "digital desktop" to learn more, or use Win's Assistant to talk to my AI persona!</p>
+    <p class="about-eyebrow">WIQNNC_ OS · PHOENIX</p>
+    <h2>Kirati Rattanaporn</h2>
+    <p>I’m Win, a creative technologist in Bangkok. This desktop is my portfolio: a place to explore my work across multimedia, robotics, photography, and film.</p>
+    <p class="about-motto">No risk. No story.</p>
+    <div class="about-actions">
+      <button class="about-primary" data-about-target="portfolio">View projects</button>
+      <button data-about-target="apps">Explore apps</button>
+    </div>
+    <p class="about-footnote">Or use Spotlight to find an app by name.</p>
   </template>
 
   <template id="portfolio-content">
@@ -183,16 +187,16 @@
         <p style="color: var(--current-text-secondary); margin-bottom: 10px;">Capturing moments that speak louder than words.</p>
         <div class="gallery-grid">
             <div class="gallery-item" tabindex="0" role="button" aria-label="View image: Technology and Creativity">
-                <img src="https://source.unsplash.com/random/400x300/?technology,creativity,abstract,light" alt="Technology and Creativity: Abstract light trails representing technology in photography">
+                <img src="./art/light-trails.svg" alt="Technology and Creativity: Light trail illustration">
             </div>
             <div class="gallery-item" tabindex="0" role="button" aria-label="View image: The Art of Storytelling">
-                <img src="https://source.unsplash.com/random/400x300/?storytelling,sunset,silhouette,lens" alt="The Art of Storytelling: Silhouette against a sunset, emphasizing storytelling in photography">
+                <img src="./art/storytelling.svg" alt="The Art of Storytelling: Dusk illustration">
             </div>
             <div class="gallery-item" tabindex="0" role="button" aria-label="View image: Abstract Colors Texture">
-                <img src="https://source.unsplash.com/random/400x300/?abstract,colors,texture,paint" alt="Abstract Colors Texture">
+                <img src="./art/abstract-colors.svg" alt="Abstract Colors: Colour study">
             </div>
             <div class="gallery-item" tabindex="0" role="button" aria-label="View image: Nature Landscape Mountain">
-                <img src="https://source.unsplash.com/random/400x300/?nature,landscape,mountain,forest" alt="Nature Landscape Mountain">
+                <img src="./art/mountain-study.svg" alt="Nature: Mountain study illustration">
             </div>
         </div>
     </section>
@@ -209,7 +213,7 @@
             <div id="wins-assistant-orb" class="listening" aria-label="Win's Assistant Status Orb"></div>
         </div>
         <div id="wins-assistant-output" aria-live="polite" role="log">
-             <div class="assistant-response-display message info-message">Hello! I'm Win. Ask me anything! 😊</div>
+             <div class="assistant-response-display message info-message">Hi! This is Win’s portfolio assistant. Try asking about projects or how to use the desktop.</div>
         </div>
         <div id="wins-assistant-loading" style="display: none;" aria-label="Win's Assistant is processing">Thinking...</div>
         <div id="wins-assistant-input-area">
@@ -415,7 +419,7 @@
       <p>To everyone who believes in the power of creativity and technology.</p>
       <p>And to you, for exploring Wiqnnc_!</p>
       <br>
-      <p><em>All random images from Unsplash.</em></p>
+      <p><em>Gallery illustrations ship with this desktop demo.</em></p>
       <p><em>Wiqnnc_ &copy; 2024 Kirati Rattanaporn</em></p>
     </div>
   </template>
@@ -428,9 +432,10 @@
         <button class="w-browse-home" aria-label="Home">🏠</button>
         <input type="text" class="w-browse-url-input" placeholder="Enter URL (e.g., example.com)" aria-label="Address bar">
         <button class="w-browse-go-button">Go</button>
+        <a class="w-browse-open" target="_blank" rel="noopener noreferrer" hidden>Open tab</a>
     </div>
     <div class="w-browse-message-area" style="display: none;" aria-live="polite"></div>
-    <iframe class="w-browse-iframe" sandbox="allow-scripts allow-same-origin allow-popups allow-forms" title="Web Browser Content"></iframe>
+    <iframe class="w-browse-iframe" sandbox="allow-scripts allow-popups allow-forms" title="Web Browser Content"></iframe>
   </template>
 
   <template id="sticky-notes-app-content-template">
@@ -461,6 +466,6 @@
   </div>
 
   <script type="module" src="index.js"></script>
-<script type="module" src="/index.tsx"></script>
+
 </body>
 </html>

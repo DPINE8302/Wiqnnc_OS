@@ -1,5 +1,5 @@
 {
-  "name": "copy-of-wiqnnc_-v0.6"---kirati-rattanaporn's-interactive-os",
+  "name": "wiqnnc-os",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -9,8 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@google/genai": "^0.7.0",
-    "marked": "^15.0.7"
+    "@google/genai": "^0.7.0"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",

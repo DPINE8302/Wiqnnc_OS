@@ -127,8 +127,11 @@
   --current-folder-view-icon: var(--folder-view-icon-light);
 
 
-  --wallpaper: url('https://source.unsplash.com/random/1920x1080/?space,stars,nasa,abstract');
-  --wallpaper-cosmic-drift: url('https://source.unsplash.com/random/1920x1080/?galaxy,deepspace,hubble');
+  --wallpaper: radial-gradient(ellipse at 65% 12%, #3064a2 0%, transparent 50%), linear-gradient(145deg,#061121,#281c4d 75%,#110f2a);
+  --wallpaper-nebula: radial-gradient(ellipse at 30% 28%, #e88387 0%, transparent 45%), radial-gradient(ellipse at 80% 32%, #686ad2 0%, transparent 54%), linear-gradient(130deg,#160d27,#312956);
+  --wallpaper-earth: radial-gradient(circle at 53% 76%, #439984 0 18%,#216894 34%,#8ad6ec 38%,transparent 39%), linear-gradient(#041420,#0d2640);
+  --wallpaper-random: conic-gradient(from 120deg at 35% 58%,#273367,#5658a6,#5e9c9f,#dc9a83,#773458,#273367);
+  --wallpaper-cosmic_drift: radial-gradient(ellipse at 71% 62%,#773dbd 0,transparent 44%), radial-gradient(ellipse at 20% 16%,#33a2a6 0,transparent 49%),#070929;
 }
 
 body.dark-theme {
@@ -1548,4 +1551,46 @@ body:not(.dark-theme) .neofetch-line > span:last-child { color: #111; }
 
   .w-browse-controls { flex-wrap: wrap; }
   .w-browse-url-input { order: -1; width: 100%; margin-bottom: 5px;}
+}
+
+.assistant-response-display { white-space: pre-wrap; }
+.w-browse-open:not([hidden]) { white-space: nowrap; align-self: center; margin-inline: .35rem; }
+
+.os-symbol { width: 1em; height: 1em; display: block; }
+#login-avatar, .apple-logo, #spotlight-icon { display: grid; place-items: center; }
+#spotlight-icon { min-width: 28px; min-height: 28px; font-size: 1.25rem; }
+.desktop-icon-image .os-symbol { color: #b6dffe; width: .87em; height: .87em; filter: drop-shadow(0 3px 9px #07132296); }
+.dock-item .app-icon .os-symbol, .app-library-item-icon .os-symbol { color: var(--icon-fg, #d2e7ff); }
+.dock-item .app-icon[data-symbol="Portfolio"] { --icon-fg: #9eddff; background: #2c4762; }
+.dock-item .app-icon[data-symbol="WinsAssistant"] { --icon-fg: #e2c3fb; background: #523d6b; }
+.dock-item .app-icon[data-symbol="Terminal"] { --icon-fg: #a7e5c6; background: #28463d; }
+.dock-item .app-icon[data-symbol="AppLibraryLauncher"] { --icon-fg: #eee5ff; background: #454069; }
+.dock-item .app-icon[data-symbol="About"],
+.dock-item .app-icon[data-symbol="Trash"],
+.dock-item .app-icon[data-symbol="Settings"] { --icon-fg: #e1e9f7; background: #3f495c; }
+.app-window { max-width: calc(100vw - 24px); }
+.app-window[data-base-app-id="About"] .window-body { padding: 20px 22px; }
+.app-window[data-base-app-id="About"] .window-body p { max-width: 62ch; }
+@media (max-width: 768px) {
+  .app-window.open:not(.maximized) { height: calc(100dvh - 119px) !important; min-width: 0; }
+  .app-window[data-base-app-id="About"] .window-body { padding: 12px 14px; }
+  #dock { max-width: calc(100vw - 20px); padding: 5px; bottom: max(8px, env(safe-area-inset-bottom)); }
+  #dock .dock-item { margin-inline: 3px; }
+  .window-controls { gap: 2px; }
+  .window-control { position: relative; }
+  .window-control::after { content: ""; position: absolute; inset: -7px -4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+.about-eyebrow { margin-block: 0 8px !important; font-size: 11px; font-weight: 650; letter-spacing: .13em; color: var(--current-text-secondary); }
+.about-motto { font-weight: 650; }
+.about-actions { display: flex; flex-wrap: wrap; gap: 9px; margin: 20px 0 11px; }
+.about-actions button { min-height: 42px; border-radius: 10px; padding: 9px 14px; border: 1px solid var(--current-border-color); background: var(--current-button-bg); color: var(--current-text-primary); font: inherit; cursor: pointer; }
+.about-actions .about-primary { background: #2668c4; color: #fff; border-color: #2668c4; }
+.about-actions button:hover { filter: brightness(1.12); }
+.about-footnote { font-size: .82rem; color: var(--current-text-secondary); }
+@media (max-width: 768px) {
+  .about-actions button { min-height: 44px; flex: 1 1 120px; }
 }
